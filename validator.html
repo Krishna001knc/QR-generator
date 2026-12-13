@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TES Ticket Validator</title>
+<style>
+  :root { --accent: #1e5aa0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+  }
+  h1 { color: var(--accent); }
+  #checkArea { margin-top: 20px; display: none; }
+  input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-transform: uppercase;
+    width: 200px;
+  }
+  button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-left: 8px;
+  }
+
+  #result {
+    margin: 30px auto;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .valid { background: #e3f6e8; color: #1c7a34; border: 2px solid #1c7a34; }
+  .invalid { background: #fbe3e3; color: #a31c1c; border: 2px solid #a31c1c; }
+</style>
+</head>
+<body>
+
+<h1>TES Ticket Validator</h1>
+
+<div id="controls">
+  <label>Load tickets.json: <input type="file" id="ticketsInput" accept=".json"></label>
+</div>
+
+<div id="checkArea">
+  <input type="text" id="idInput" placeholder="Enter / paste scanned ID">
+  <button id="checkBtn">Check</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+let tickets = [];
+
+document.getElementById('ticketsInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    tickets = JSON.parse(evt.target.result);
+    document.getElementById('checkArea').style.display = 'block';
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('checkBtn').addEventListener('click', checkTicket);
+document.getElementById('idInput').addEventListener('keyup', (e) => {
+  if (e.key === 'Enter') checkTicket();
+});
+
+function checkTicket() {
+  const id = document.getElementById('idInput').value.trim().toUpperCase();
+  const match = tickets.find(t => t.ticket_id === id);
+  const result = document.getElementById('result');
+
+  if (match) {
+    result.className = 'valid';
+    result.innerHTML = `✅ VALID<br>${match.name} — Year ${match.year || '-'}, ${match.branch || '-'}`;
+  } else {
+    result.className = 'invalid';
+    result.innerHTML = `❌ INVALID ticket ID`;
+  }
+}
+</script>
+
+
+
+</body>
+</html>

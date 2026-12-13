@@ -1,0 +1,30 @@
+name,email,year,branch
+Sample One,one@example.test,1,CSE
+sample one,ONE@example.test ,1,CSE
+Sample Two,two@example.test,2,ECE
+Aarav Sharma,aarav.sharma@college.edu,1,IT
+,blank.email@college.edu,1,CSE
+Rohan Deshmukh,rohan.deshmukh@college.edu,2,CSE
+Ananya Kulkarni,ananya.kulkarni@college.edu,1,AI
+AARAV SHARMA,aarav.sharma@college.edu,1,IT
+Krishnamurthy Venkatasubramanian,krish.venkat@college.edu,3,CSE
+Priya Nair,priya.nair@college.edu,1,ECE
+Siddharth Joshi,siddharth.joshi@college.edu,2,IT
+Neha Patil,neha.patil@college.edu,1,CSE
+
+Vikramaditya Deshpande,vikram.deshpande@college.edu,4,ME
+Pooja Verma,pooja.verma@college.edu,2,EE
+Aditi Gokhale,aditi.gokhale@college.edu,1,IT
+pratiksha pawar,pratiksha.pawar@college.edu,2,CSE
+Pratiksha Pawar, PRATIKSHA.PAWAR@COLLEGE.EDU ,2,CSE
+Karan Malhotra,karan.malhotra@college.edu,3,IT
+Ishita Chatterjee,ishita.chatterjee@college.edu,1,ECE
+Devansh Tiwari,devansh.tiwari@college.edu,2,CSE
+Tanvi Sawant,tanvi.sawant@college.edu,1,AI
+Harshvardhan Chavan,harsh.chavan@college.edu,3,EE
+Meera Krishnan,meera.krishnan@college.edu,2,IT
+Nikhil Bansal,nikhil.bansal@college.edu,1,CSE
+Snehal More,snehal.more@college.edu,2,ECE
+Ritu Agarwal,ritu.agarwal@college.edu,3,IT
+Omkar Bhosale,omkar.bhosale@college.edu,1,CSE
+Divya Iyer,divya.iyer@college.edu,2,EE

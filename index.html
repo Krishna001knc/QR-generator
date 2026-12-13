@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TES Entry Passes</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+  :root { --accent: #1e5aa0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 30px;
+  }
+  h1 { text-align: center; color: var(--accent); }
+  #controls { text-align: center; margin-bottom: 20px; }
+  #downloadBtn {
+    display: none;
+    margin: 0 auto 30px;
+    display: block;
+    width: fit-content;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .pass-wrapper { position: relative; max-width: 650px; margin: 20px auto; }
+  .pass-header {
+    background: var(--accent);
+    color: white;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 12px 12px 0 0;
+  }
+  .pass {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .pass-info { padding: 25px; flex: 1; }
+  .pass-name { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+  .pass-detail { color: #666; font-size: 14px; margin: 4px 0; }
+  .pass-qr { padding: 20px; border-left: 2px dashed #ddd; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+
+<h1>TES TechFest 2026 — Entry Passes</h1>
+
+<div id="controls">
+  <label>Upload registrations.csv: <input type="file" id="csvInput" accept=".csv"></label>
+</div>
+
+<button id="downloadBtn">⬇ Download tickets.json (for the validator)</button>
+
+<div id="passList"></div>
+
+<script>
+const EVENT_NAME = "TES TechFest 2026"; // change to your made-up event
+let ticketRecords = []; // collected as passes are generated
+
+document.getElementById('csvInput').addEventListener('change', handleFile);
+document.getElementById('downloadBtn').addEventListener('click', downloadTickets);
+
+function handleFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (evt) => processCSV(evt.target.result);
+  reader.readAsText(file);
+}
+
+function processCSV(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+  const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+  const seenEmails = new Set();
+  const people = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(",");
+    const row = {};
+    headers.forEach((h, idx) => row[h] = (cols[idx] || "").trim());
+
+    if (!row.name || !row.email) continue;      // skip blank rows
+    const key = row.email.toLowerCase();
+    if (seenEmails.has(key)) continue;           // skip duplicates
+    seenEmails.add(key);
+
+    people.push(row);
+  }
+  renderPasses(people);
+}
+
+async function makeTicketId(name, email) {
+  const raw = `${name.trim().toLowerCase()}|${email.trim().toLowerCase()}`;
+  const data = new TextEncoder().encode(raw);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hex = Array.from(new Uint8Array(hashBuffer))
+    .map(b => b.toString(16).padStart(2, '0')).join('');
+  return hex.slice(0, 8).toUpperCase();
+}
+
+async function renderPasses(people) {
+  const container = document.getElementById('passList');
+  container.innerHTML = "";
+  ticketRecords = [];
+
+  for (const person of people) {
+    const ticketId = await makeTicketId(person.name, person.email);
+    ticketRecords.push({
+      name: person.name, year: person.year, branch: person.branch, ticket_id: ticketId
+    });
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'pass-wrapper';
+    wrapper.innerHTML = `
+      <div class="pass-header">${EVENT_NAME}</div>
+      <div class="pass">
+        <div class="pass-info">
+          <div class="pass-name">${person.name}</div>
+          <div class="pass-detail">Year: ${person.year || '-'}</div>
+          <div class="pass-detail">Branch: ${person.branch || '-'}</div>
+          <div class="pass-detail">Ticket ID: ${ticketId}</div>
+        </div>
+        <div class="pass-qr" id="qr-${ticketId}"></div>
+      </div>
+    `;
+    container.appendChild(wrapper);
+
+    new QRCode(document.getElementById(`qr-${ticketId}`), {
+      text: ticketId,
+      width: 180,   // bumped up from 120 — bigger QR scans far more reliably
+      height: 180,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+  document.getElementById('downloadBtn').style.display = ticketRecords.length ? 'block' : 'none';
+}
+
+function downloadTickets() {
+  const blob = new Blob([JSON.stringify(ticketRecords, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'tickets.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
