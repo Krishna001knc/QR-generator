@@ -67,18 +67,20 @@ Plain HTML/CSS/JavaScript — no framework, no build step.
 
 ## 🖼️ Screenshots
 
-> _Replace these with your own screenshots before submitting — the task asks for 3 generated passes and one scanned with your phone showing the ID._
+<table>
+  <tr>
+    <td width="33%"><img src="pass1.png" width="100%"><p align="center"><sub>Pass 1</sub></p></td>
+    <td width="33%"><img src="pass2.png" width="100%"><p align="center"><sub>Pass 2</sub></p></td>
+    <td width="33%"><img src="pass3.png" width="100%"><p align="center"><sub>Pass 3</sub></p></td>
+  </tr>
+  <tr>
+    <td colspan="3"><img src="screenshot_generator.png" width="100%"><p align="center"><sub>Entry tickets generator</sub></p></td>
+  </tr>
+  <tr>
+    <td colspan="3"><img src="screenshot_validator.png" width="100%"><p align="center"><sub>Ticket validator</sub></p></td>
+  </tr>
+</table>
 
-| | |
-|---|---|
-| ![Pass 1](screenshots/pass1.png) | ![Pass 2](screenshots/pass2.png) |
-| ![Pass 3](screenshots/pass3.png) | ![Scanned on phone](screenshots/scanned.png) |
-
-## 🤖 AI tool used
-
-Built with **Claude (Anthropic)**.
-
-**Something it got wrong that I had to catch and fix:** an early version of the generator script had a stray character left in the middle of a line (`const EVENT_NAME = "..."; t`), which is invalid JavaScript. It silently broke the *entire* script — so nothing happened at all when uploading a CSV, not even an error visible to a non-technical eye. I only found it by actually testing the file (opening dev tools and checking the console) rather than trusting that the code "looked right." It's a good reminder that AI-written code still needs to be run, not just read, before you trust it.
 
 ## ▶️ Running locally
 
