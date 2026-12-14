@@ -79,6 +79,9 @@ Plain HTML/CSS/JavaScript — no framework, no build step.
   <tr>
     <td colspan="3"><img src="screenshot_validator.png" width="100%"><p align="center"><sub>Ticket validator</sub></p></td>
   </tr>
+  <tr>
+    <td colspan="3"><img src="screenshot_camera.png" width="100%"><p align="center"><sub>Ticket validator using camera</sub></p></td>
+  </tr>
 </table>
 
 
