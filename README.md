@@ -59,9 +59,15 @@ Plain HTML/CSS/JavaScript — no framework, no build step.
 ## 📁 Repo structure
 
 ```
-├── index.html          # pass generator
-├── validator.html       # ticket validator
-├── registrations.csv     # sample registrations list for testing
+├── index.html               # pass generator
+├── validator.html            # ticket validator
+├── registrations.csv          # sample registrations list for testing
+├── pass1.png                  # sample generated pass 1
+├── pass2.png                  # sample generated pass 2
+├── pass3.png                  # sample generated pass 3
+├── screenshot_generator.png   # screenshot of pass generator UI
+├── screenshot_validator.png   # screenshot of ticket validator UI
+├── screenshot_camera.png      # screenshot of camera-based ticket validation
 └── README.md
 ```
 
