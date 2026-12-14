@@ -1,16 +1,7 @@
 [README.md](https://github.com/user-attachments/files/36310058/README.md)
 # TES TechFest 2026 — QR Entry Pass Generator & Validator
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![No backend](https://img.shields.io/badge/Backend-None%20needed-success)
-
-**Technical team first-year task — Task 7: QR entry passes**
-
 A two-page tool for TES TechFest 2026: one page turns a registrations CSV into printable/shareable QR entry passes, the other validates those passes at the entry gate — by typing the ID, or scanning the QR code with a phone/laptop camera.
-
-## 🔗 Live demo
 
 | Page | Link |
 |---|---|
@@ -18,6 +9,12 @@ A two-page tool for TES TechFest 2026: one page turns a registrations CSV into p
 | Ticket validator | https://qr-generator-tes.vercel.app/validator |
 
 Both run entirely in the browser — no server, no database, no deployment step beyond static hosting.
+
+## Languages Used
+
+* **HTML5**
+* **CSS3**
+* **JavaScript (ES6+)** 
 
 ## ✨ What it does
 
@@ -37,15 +34,6 @@ Both run entirely in the browser — no server, no database, no deployment step 
 
 > **Note:** camera scanning requires the page to be served over HTTPS (or opened on `localhost`) — this is a browser security requirement, not a bug. The Vercel deployment above already satisfies this.
 
-## 📄 Registrations CSV format
-
-```
-name,email,year,branch
-Sample One,one@example.test,1,CSE
-Aarav Sharma,aarav.sharma@college.edu,1,IT
-```
-
-Rows missing `name` or `email` are skipped automatically; repeated emails only produce one pass.
 
 ## 🧱 Tech stack
 
